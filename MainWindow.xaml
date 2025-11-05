@@ -1,0 +1,42 @@
+﻿<Window x:Class="log_reader.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:log_reader"
+        mc:Ignorable="d"
+        Title="Czytnik logów serwera" Height="450" Width="800">
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+                <Button Name="ButtonWczytaj" Content="Wczytaj plik logu..." Width="150" Margin="0,0,10,0" Click="ButtonWczytaj_Click"/>
+                <TextBlock Text="Filtruj według poziomu:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox Name="Filter" Width="120" SelectionChanged="Filter_SelectionChanged">
+                    <ComboBoxItem Content="Wszystkie" IsSelected="True"/>
+                    <ComboBoxItem Content="INFO"/>
+                    <ComboBoxItem Content="WARNING"/>
+                    <ComboBoxItem Content="ERROR"/>
+                </ComboBox>
+            </StackPanel>
+
+            <DataGrid Name="Logs" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" Grid.Row="1" Margin="10,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Czas zdarzenia" Binding="{Binding Timestamp}" Width="180" />
+                    <DataGridTextColumn Header="Poziom" Binding="{Binding Poziom}" Width="100" />
+                    <DataGridTextColumn Header="Wiadomość" Binding="{Binding Wiadomosc}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            
+        <StatusBar DockPanel.Dock="Bottom" Grid.Row="2" Margin="10" Background="white">
+            <StatusBarItem>
+                <TextBlock Name="StatusTextBlock">Gotowe.</TextBlock>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
